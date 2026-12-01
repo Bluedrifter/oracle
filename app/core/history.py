@@ -40,3 +40,11 @@ def recent(db_path, module=None, limit=10):
     args.append(limit)
     with _connect(db_path) as con:
         return con.execute(query, args).fetchall()
+
+def recent_all(db_path, limit=50):
+    with _connect(db_path) as con:
+        return con.execute(
+            "SELECT module, input, verdict, confidence, created_at "
+            "FROM predictions ORDER BY id DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
