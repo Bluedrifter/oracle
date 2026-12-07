@@ -1,7 +1,10 @@
-from flask import Flask, render_template
+from flask import Flask, app, render_template
 
 from .config import Config
 from .core.history import init_db, recent_all
+from .modules.dancability.routes import bp as dancability_bp
+
+app.register_blueprint(dancability_bp)
 
 
 def create_app(config_class=Config):
